@@ -334,6 +334,21 @@ window.addEventListener('scroll', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 60);
 }, { passive: true });
 
+// Mobile menu toggle
+(function initNavToggle() {
+    const btn   = document.getElementById('nav-toggle');
+    const links = document.getElementById('nav-links');
+    if (!btn || !links) return;
+    const setOpen = open => {
+        links.classList.toggle('open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.textContent = open ? '✕' : '☰';
+    };
+    btn.addEventListener('click', () => setOpen(!links.classList.contains('open')));
+    links.addEventListener('click', e => { if (e.target.closest('.nav-link')) setOpen(false); });
+    window.addEventListener('resize', () => setOpen(false), { passive: true });
+})();
+
 
 // ═══════════════════════════════════════════════
 // 4. HERO PARALLAX
@@ -360,10 +375,18 @@ const y  = window.scrollY;
 // 5. WORD-BY-WORD SPLIT
 // ═══════════════════════════════════════════════
 function splitWords(el) {
-    const words = el.textContent.trim().split(/\s+/);
-    el.innerHTML = words.map((w, i) =>
-        `<span class="word" style="transition-delay:${i * 0.05}s">${w} </span>`
-    ).join('');
+    // Wrap each word in its own span, keeping real spaces between them and any
+    // inline emphasis (<em>) intact.
+    let i = 0;
+    const parts = [];
+    el.childNodes.forEach(node => {
+        const tag = node.nodeType === 1 ? node.tagName.toLowerCase() : null;
+        node.textContent.trim().split(/\s+/).filter(Boolean).forEach(w => {
+            const inner = tag ? `<${tag}>${w}</${tag}>` : w;
+            parts.push(`<span class="word" style="transition-delay:${(i++) * 0.05}s">${inner}</span>`);
+        });
+    });
+    el.innerHTML = parts.join(' ');
 }
 document.querySelectorAll('.word-split').forEach(splitWords);
 
@@ -939,8 +962,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const pct = window.scrollY / maxScroll;
 
         // Pan image upward as you scroll — the one continuous frame travels with you
-        // inset is -18% top/bottom, so we have 36% travel room; use 28% of it
-        frame.style.transform = `translateY(${pct * -28}%)`;
+        // The frame is 136% of the viewport tall (inset -18% top/bottom) and the
+        // translate is relative to the frame itself, so 13% keeps the image's
+        // bottom edge below the viewport (13% of 136% ≈ 17.7% < 18%).
+        frame.style.transform = `translateY(${pct * -13}%)`;
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
