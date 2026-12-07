@@ -554,18 +554,18 @@ let pipeSidebarOpen = false;
 const pipeNodeData = {
     'pn-about': {
         title: 'sushma_vunnam.profile', state: 'Active', navLabel: 'About Me', section: 'about',
-        logs: ['Loading profile: Sushma Vunnam...', 'Role: ML Data Engineer | Location: USA', 'Connecting to Walmart Global Tech...', '[SUCCESS] Profile loaded. 3+ yrs · 100M+ records/day.'],
-        html: `<h3>Sushma Vunnam</h3><p>Data Engineer with <strong>3+ years</strong> building enterprise-scale data platforms at Walmart Global Tech and Accenture.</p><div class="pipe-sb-metrics"><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">100M+</span><span class="pipe-sb-metric-lbl">Records / Day</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">3+</span><span class="pipe-sb-metric-lbl">Years Exp</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">80%</span><span class="pipe-sb-metric-lbl">Spark Boost</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">6B+</span><span class="pipe-sb-metric-lbl">Records / Batch</span></div></div>`
+        logs: ['Loading profile: Sushma Vunnam...', 'Role: Senior Data Engineer | Location: Sunnyvale, CA', 'Connecting to Walmart Global Tech...', '[SUCCESS] Profile loaded. 4+ yrs · 100M+ records/day.'],
+        html: `<h3>Sushma Vunnam</h3><p>Senior Data Engineer with <strong>4+ years</strong> building enterprise-scale data platforms at Walmart Global Tech, UCode Technologies and Accenture.</p><div class="pipe-sb-metrics"><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">100M+</span><span class="pipe-sb-metric-lbl">Records / Day</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">4+</span><span class="pipe-sb-metric-lbl">Years Exp</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">80%</span><span class="pipe-sb-metric-lbl">Spark Boost</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">600M+</span><span class="pipe-sb-metric-lbl">Records / ETL Run</span></div></div>`
     },
     'pn-skills': {
         title: 'tech_stack.yml', state: 'Loaded', navLabel: 'Tech Stack', section: 'skills',
-        logs: ['Scanning installed packages...', 'Big Data: Spark, PySpark, Kafka, Delta Lake, dbt', 'Cloud: AWS, Azure, Databricks, Airflow', '[SUCCESS] 25+ tools ready.'],
-        html: `<h3>Tech Stack</h3><p>Full-stack data engineering across Big Data, Cloud, and AI platforms.</p><div class="pipe-sb-chips"><span class="pipe-sb-chip">Spark</span><span class="pipe-sb-chip">PySpark</span><span class="pipe-sb-chip">Kafka</span><span class="pipe-sb-chip">Delta Lake</span><span class="pipe-sb-chip">dbt</span><span class="pipe-sb-chip">AWS</span><span class="pipe-sb-chip">Azure</span><span class="pipe-sb-chip">Databricks</span><span class="pipe-sb-chip">Airflow</span><span class="pipe-sb-chip">Python</span><span class="pipe-sb-chip">Java</span><span class="pipe-sb-chip">RAG</span></div>`
+        logs: ['Scanning installed packages...', 'Big Data: Spark, PySpark, Kafka, Hive, Delta Lake', 'Cloud: GCP, AWS, Azure, Airflow', '[SUCCESS] 25+ tools ready.'],
+        html: `<h3>Tech Stack</h3><p>End-to-end data engineering across Big Data, streaming, and cloud platforms.</p><div class="pipe-sb-chips"><span class="pipe-sb-chip">Spark</span><span class="pipe-sb-chip">PySpark</span><span class="pipe-sb-chip">Kafka</span><span class="pipe-sb-chip">Airflow</span><span class="pipe-sb-chip">Scala</span><span class="pipe-sb-chip">Python</span><span class="pipe-sb-chip">SQL</span><span class="pipe-sb-chip">Java</span><span class="pipe-sb-chip">BigQuery</span><span class="pipe-sb-chip">GCP</span><span class="pipe-sb-chip">AWS</span><span class="pipe-sb-chip">Azure</span><span class="pipe-sb-chip">Delta Lake</span><span class="pipe-sb-chip">Snowflake</span><span class="pipe-sb-chip">Cassandra</span><span class="pipe-sb-chip">Docker</span></div>`
     },
     'pn-experience': {
         title: 'career_timeline.json', state: 'Active', navLabel: 'Experience', section: 'experience',
-        logs: ['Loading career timeline...', 'Walmart Global Tech — Dec 2024–Present', 'UCode Technologies — Jun–Nov 2024', 'Accenture — Feb 2021–Jun 2022', '[SUCCESS] 3 roles · 3+ years loaded.'],
-        html: `<h3>Experience</h3><p><strong>Walmart Global Tech</strong> — Data Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Dec 2024–Present · 50M+ events/day, 6B+ records/batch</span></p><p><strong>UCode Technologies</strong> — Software Trainee<br><span style="font-size:0.8rem;color:var(--text-3)">Jun–Nov 2024 · Python, FastAPI, ETL</span></p><p><strong>Accenture</strong> — Associate Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Feb 2021–Jun 2022 · 10M+ records/day, Spark, SAP</span></p>`
+        logs: ['Loading career timeline...', 'Walmart Global Tech — Dec 2024–Present', 'UCode Technologies — Jun–Nov 2024', 'Accenture — Dec 2020–Jun 2022', '[SUCCESS] 3 roles · 4+ years loaded.'],
+        html: `<h3>Experience</h3><p><strong>Walmart Global Tech</strong> — Senior Data Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Dec 2024–Present · 100M+ records/day, 50M+ events/day, 80% faster Spark</span></p><p><strong>UCode Technologies</strong> — Senior ETL Developer<br><span style="font-size:0.8rem;color:var(--text-3)">Jun–Nov 2024 · BigQuery, Airflow, 25+ daily pipelines</span></p><p><strong>Accenture</strong> — Software Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Dec 2020–Jun 2022 · 10M+ records/day, Spark, SAP</span></p>`
     },
     'pn-projects': {
         title: 'portfolio_projects.sh', state: 'Deployed', navLabel: 'Projects', section: 'projects',
@@ -574,8 +574,8 @@ const pipeNodeData = {
     },
     'pn-education': {
         title: 'education_certs.md', state: 'Completed', navLabel: 'Education', section: 'education',
-        logs: ['MS Data Analytics Engineering — GMU, GPA 3.70', 'B.Tech EEE — SASTRA University, India', 'Certs: LinkedIn, Anthropic, Accenture', '[SUCCESS] Education loaded.'],
-        html: `<h3>Education</h3><p><strong>MS, Data Analytics Engineering</strong><br><span style="font-size:0.8rem;color:var(--text-3)">George Mason University, 2022–2024 · GPA 3.70</span></p><p><strong>B.Tech, Electrical &amp; Electronics</strong><br><span style="font-size:0.8rem;color:var(--text-3)">SASTRA University, 2017–2021</span></p><div class="pipe-sb-chips" style="margin-top:10px"><span class="pipe-sb-chip">AI &amp; DE — LinkedIn</span><span class="pipe-sb-chip">Claude Code 101</span><span class="pipe-sb-chip">Accenture Training</span></div>`
+        logs: ['MS Data Analytics Engineering — GMU, GPA 3.7', 'B.Tech EEE — SASTRA University, India', 'Certs: AWS Certified Cloud Practitioner', '[SUCCESS] Education loaded.'],
+        html: `<h3>Education</h3><p><strong>MS, Data Analytics Engineering</strong><br><span style="font-size:0.8rem;color:var(--text-3)">George Mason University, Jan 2022–Jan 2024 · GPA 3.7</span></p><p><strong>B.Tech, Electrical &amp; Electronics</strong><br><span style="font-size:0.8rem;color:var(--text-3)">SASTRA University, 2017–2021</span></p><div class="pipe-sb-chips" style="margin-top:10px"><span class="pipe-sb-chip">AWS Cloud Practitioner</span><span class="pipe-sb-chip">AI &amp; DE — LinkedIn</span><span class="pipe-sb-chip">Claude Code 101</span><span class="pipe-sb-chip">Accenture Training</span></div>`
     }
 };
 
@@ -647,10 +647,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const phrases = [
         'Spark & Kafka at enterprise scale',
-        '500M+ records flowing daily',
-        'Delta Lake  ·  dbt  ·  AWS Bedrock',
-        'Bronze → Silver → Gold lakehouse',
-        'RAG pipelines with sub-100ms retrieval',
+        '100M+ records flowing daily',
+        'Airflow  ·  BigQuery  ·  Dataproc',
+        'Metadata-driven ingestion, 10+ connectors',
+        '80% faster Spark jobs  ·  99.9% reliability',
         'Open to Data Engineer roles in the US',
     ];
 
