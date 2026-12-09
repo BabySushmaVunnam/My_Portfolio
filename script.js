@@ -49,11 +49,11 @@
         ctx.clearRect(0, 0, W, H);
 
         const dark    = isDark();
-        const node    = dark ? '57,201,108'  : '42,143,83';
-        const line    = dark ? '57,201,108'  : '42,143,83';
-        const pulse1  = dark ? '57,201,108'  : '42,143,83';
-        const pulse2  = dark ? '109,218,106'  : '77,184,107';
-        const dropClr = dark ? '127,220,139' : '42,143,83';
+        const node    = dark ? '246,146,183' : '177,92,126';
+        const line    = dark ? '237,190,126' : '165,121,75';
+        const pulse1  = dark ? '237,190,126' : '165,121,75';
+        const pulse2  = dark ? '255,151,202' : '198,105,144';
+        const dropClr = dark ? '255,210,166' : '156,111,72';
 
         // Floating data words
         for (const d of dataDrops) {
@@ -978,7 +978,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ═══════════════════════════════════════════════
 (function initRain() {
     const canvas = document.getElementById('rain-canvas');
-    if (!canvas) return;
+    if (!canvas || document.documentElement.dataset.scene === 'regency') return;
     const ctx = canvas.getContext('2d');
 
     let W, H, drops = [];
@@ -1052,7 +1052,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ═══════════════════════════════════════════════
 (function initLightning() {
     const el = document.getElementById('j-lightning');
-    if (!el) return;
+    if (!el || document.documentElement.dataset.scene === 'regency') return;
 
     function flash() {
         // Random bolt position (left 20%-70% of screen, top 0%-30%)
@@ -1083,5 +1083,82 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // First strike after 4–10 seconds
     setTimeout(flash, 4000 + Math.random() * 6000);
+})();
+
+
+// ═══════════════════════════════════════════════
+// CINEMATIC INTRO
+// ═══════════════════════════════════════════════
+(function initPortfolioLoader() {
+    const loader = document.getElementById('portfolio-loader');
+    const progress = document.getElementById('loader-progress');
+    if (!loader || !progress) return;
+
+    let value = 0;
+    const timer = setInterval(() => {
+        value = Math.min(value + 4 + Math.random() * 10, 100);
+        progress.style.width = `${value}%`;
+        if (value === 100) {
+            clearInterval(timer);
+            setTimeout(() => loader.classList.add('loaded'), 220);
+        }
+    }, 65);
+
+    window.addEventListener('load', () => {
+        value = 100;
+        progress.style.width = '100%';
+        clearInterval(timer);
+        setTimeout(() => loader.classList.add('loaded'), 250);
+    });
+})();
+
+
+// ═══════════════════════════════════════════════
+// AMBIENT POINTER LIGHT + CARD PHYSICS
+// ═══════════════════════════════════════════════
+(function initCinematicPointer() {
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const glow = document.querySelector('.ambient-glow');
+
+    document.addEventListener('pointermove', e => {
+        if (glow) {
+            glow.style.setProperty('--glow-x', `${e.clientX}px`);
+            glow.style.setProperty('--glow-y', `${e.clientY}px`);
+        }
+    }, { passive: true });
+
+    document.querySelectorAll('.proj-card, .cert-card, .impact-stat, .skill-logo').forEach(card => {
+        card.addEventListener('pointermove', e => {
+            const r = card.getBoundingClientRect();
+            const px = (e.clientX - r.left) / r.width - 0.5;
+            const py = (e.clientY - r.top) / r.height - 0.5;
+            card.style.transform = `perspective(900px) rotateX(${-py * 5}deg) rotateY(${px * 7}deg) translateY(-5px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+            card.style.transform = '';
+        });
+    });
+})();
+
+
+// ═══════════════════════════════════════════════
+// SECTION DEPTH ON SCROLL
+// ═══════════════════════════════════════════════
+(function initSectionDepth() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const sections = document.querySelectorAll('#structure-view > section');
+
+    function update() {
+        const vh = window.innerHeight;
+        sections.forEach(section => {
+            const r = section.getBoundingClientRect();
+            if (r.top < vh && r.bottom > 0) {
+                const centerDistance = (r.top + r.height / 2 - vh / 2) / vh;
+                section.style.setProperty('--depth', centerDistance.toFixed(3));
+            }
+        });
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    update();
 })();
 
