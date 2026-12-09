@@ -49,11 +49,11 @@
         ctx.clearRect(0, 0, W, H);
 
         const dark    = isDark();
-        const node    = dark ? '246,146,183' : '177,92,126';
-        const line    = dark ? '237,190,126' : '165,121,75';
-        const pulse1  = dark ? '237,190,126' : '165,121,75';
-        const pulse2  = dark ? '255,151,202' : '198,105,144';
-        const dropClr = dark ? '255,210,166' : '156,111,72';
+        const node    = dark ? '103,229,255' : '50,119,164';
+        const line    = dark ? '135,122,255' : '104,88,186';
+        const pulse1  = dark ? '70,226,255' : '54,145,174';
+        const pulse2  = dark ? '208,113,255' : '128,91,197';
+        const dropClr = dark ? '133,225,255' : '67,114,160';
 
         // Floating data words
         for (const d of dataDrops) {
@@ -323,6 +323,7 @@ themeBtn.addEventListener('click', () => {
     const dark = html.getAttribute('data-theme') === 'dark';
     html.setAttribute('data-theme', dark ? 'light' : 'dark');
     themeBtn.textContent = dark ? '☀️' : '🌙';
+    requestAnimationFrame(drawPipelineEdges);
 });
 
 
@@ -402,7 +403,7 @@ function animateCounter(el) {
     function step(ts) {
         const p = Math.min((ts - start) / dur, 1);
         const e = 1 - Math.pow(1 - p, 3);
-        el.textContent = Math.floor(e * target) + (p === 1 ? suffix : '');
+        el.textContent = Math.floor(e * target).toLocaleString('en-US') + (p === 1 ? suffix : '');
         if (p < 1) requestAnimationFrame(step);
     }
     requestAnimationFrame(step);
@@ -468,15 +469,15 @@ if (photo3d) {
 // ═══════════════════════════════════════════════
 // 10. SPARKLES
 // ═══════════════════════════════════════════════
-// Green nature sparkles (leaf / drop shapes)
-const sparks = ['·','∙','◦','○','◌'];
+// Neon glyphs trail the custom cursor.
+const sparks = ['✦','·','◇','✧','◈'];
 document.addEventListener('mousemove', e => {
-    if (Math.random() > 0.04) return;
+    if (Math.random() > 0.025) return;
     const s = document.createElement('div');
     s.className = 'sparkle';
     s.textContent = sparks[0|Math.random()*sparks.length];
-    const hue = 110 + Math.random() * 60; // 110–170 = yellow-green to cyan-green
-    s.style.cssText = `left:${e.clientX + (Math.random()-0.5)*18}px;top:${e.clientY + (Math.random()-0.5)*18}px;font-size:${Math.random()*6+6}px;color:hsl(${hue},80%,68%)`;
+    const hue = 185 + Math.random() * 75;
+    s.style.cssText = `left:${e.clientX + (Math.random()-0.5)*18}px;top:${e.clientY + (Math.random()-0.5)*18}px;font-size:${Math.random()*6+6}px;color:hsl(${hue},95%,72%)`;
     document.body.appendChild(s);
     setTimeout(() => s.remove(), 700);
 });
@@ -494,11 +495,18 @@ const pipelineEdges = [
 ];
 let pipelineRAFs = [];
 
-function animatePipeDot(path) {
+function getPipelineColors() {
+    const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+    return dark
+        ? { edge: 'rgba(99,220,255,0.48)', arrow: 'rgba(99,235,255,0.96)', pulse: '#67f0ff' }
+        : { edge: 'rgba(48,126,180,0.5)', arrow: 'rgba(25,139,174,0.96)', pulse: '#1686a8' };
+}
+
+function animatePipeDot(path, colors) {
     const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
     dot.setAttribute('r', '4');
-    dot.setAttribute('fill', '#4db86b');
-    dot.style.filter = 'drop-shadow(0 0 5px #4db86b) drop-shadow(0 0 2px #fff)';
+    dot.setAttribute('fill', colors.pulse);
+    dot.style.filter = `drop-shadow(0 0 6px ${colors.pulse}) drop-shadow(0 0 2px #fff)`;
     dot.setAttribute('opacity', '0');
     pipelineSvg.appendChild(dot);
     const dur = 1900 + Math.random() * 900;
@@ -527,8 +535,9 @@ function drawPipelineEdges() {
     pipelineSvg.innerHTML = '';
 
     const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+    const colors = getPipelineColors();
     defs.innerHTML = `<marker id="pipe-arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
-        <polygon points="0 0,8 3,0 6" fill="rgba(57,201,108,0.8)"/>
+        <polygon points="0 0,8 3,0 6" fill="${colors.arrow}"/>
     </marker>`;
     pipelineSvg.appendChild(defs);
 
@@ -547,12 +556,12 @@ function drawPipelineEdges() {
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         path.setAttribute('d', `M${sx},${sy} C${cx},${sy} ${cx},${ey} ${ex},${ey}`);
         path.setAttribute('fill', 'none');
-        path.setAttribute('stroke', 'rgba(57,201,108,0.4)');
+        path.setAttribute('stroke', colors.edge);
         path.setAttribute('stroke-width', '1.5');
         path.setAttribute('stroke-dasharray', '6 4');
         path.setAttribute('marker-end', 'url(#pipe-arrow)');
         pipelineSvg.appendChild(path);
-        animatePipeDot(path);
+        animatePipeDot(path, colors);
     });
 }
 
@@ -577,8 +586,8 @@ let pipeSidebarOpen = false;
 const pipeNodeData = {
     'pn-about': {
         title: 'sushma_vunnam.profile', state: 'Active', navLabel: 'About Me', section: 'about',
-        logs: ['Loading profile: Sushma Vunnam...', 'Role: Senior Data Engineer | Location: Sunnyvale, CA', 'Connecting to Walmart Global Tech...', '[SUCCESS] Profile loaded. 4+ yrs · 100M+ records/day.'],
-        html: `<h3>Sushma Vunnam</h3><p>Senior Data Engineer with <strong>4+ years</strong> building enterprise-scale data platforms at Walmart Global Tech, UCode Technologies and Accenture.</p><div class="pipe-sb-metrics"><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">100M+</span><span class="pipe-sb-metric-lbl">Records / Day</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">4+</span><span class="pipe-sb-metric-lbl">Years Exp</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">80%</span><span class="pipe-sb-metric-lbl">Spark Boost</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">600M+</span><span class="pipe-sb-metric-lbl">Records / ETL Run</span></div></div>`
+        logs: ['Loading profile: Sushma Vunnam...', 'Role: Senior Data Engineer | Location: Sunnyvale, CA', 'Connecting to Walmart Global Tech...', '[SUCCESS] Profile loaded. 4+ yrs · 2,500+ production pipelines.'],
+        html: `<h3>Sushma Vunnam</h3><p>Senior Data Engineer with <strong>4+ years</strong> building enterprise-scale data platforms at Walmart Global Tech, UCode Technologies and Accenture.</p><div class="pipe-sb-metrics"><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">2,500+</span><span class="pipe-sb-metric-lbl">Production Pipelines</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">4+</span><span class="pipe-sb-metric-lbl">Years Exp</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">80%</span><span class="pipe-sb-metric-lbl">Spark Boost</span></div><div class="pipe-sb-metric"><span class="pipe-sb-metric-val">10+</span><span class="pipe-sb-metric-lbl">Source Connectors</span></div></div>`
     },
     'pn-skills': {
         title: 'tech_stack.yml', state: 'Loaded', navLabel: 'Tech Stack', section: 'skills',
@@ -588,7 +597,7 @@ const pipeNodeData = {
     'pn-experience': {
         title: 'career_timeline.json', state: 'Active', navLabel: 'Experience', section: 'experience',
         logs: ['Loading career timeline...', 'Walmart Global Tech — Dec 2024–Present', 'UCode Technologies — Jun–Nov 2024', 'Accenture — Dec 2020–Jun 2022', '[SUCCESS] 3 roles · 4+ years loaded.'],
-        html: `<h3>Experience</h3><p><strong>Walmart Global Tech</strong> — Senior Data Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Dec 2024–Present · 100M+ records/day, 50M+ events/day, 80% faster Spark</span></p><p><strong>UCode Technologies</strong> — Senior ETL Developer<br><span style="font-size:0.8rem;color:var(--text-3)">Jun–Nov 2024 · BigQuery, Airflow, 25+ daily pipelines</span></p><p><strong>Accenture</strong> — Software Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Dec 2020–Jun 2022 · 10M+ records/day, Spark, SAP</span></p>`
+        html: `<h3>Experience</h3><p><strong>Walmart Global Tech</strong> — Senior Data Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Dec 2024–Present · 2,500+ production pipelines, 80% faster Spark</span></p><p><strong>UCode Technologies</strong> — Senior ETL Developer<br><span style="font-size:0.8rem;color:var(--text-3)">Jun–Nov 2024 · BigQuery, Airflow, 25+ daily pipelines</span></p><p><strong>Accenture</strong> — Software Engineer<br><span style="font-size:0.8rem;color:var(--text-3)">Dec 2020–Jun 2022 · 10M+ records/day, Spark, SAP</span></p>`
     },
     'pn-projects': {
         title: 'portfolio_projects.sh', state: 'Deployed', navLabel: 'Projects', section: 'projects',
@@ -670,7 +679,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const phrases = [
         'Spark & Kafka at enterprise scale',
-        '100M+ records flowing daily',
+        '2,500+ production pipelines',
         'Airflow  ·  BigQuery  ·  Dataproc',
         'Metadata-driven ingestion, 10+ connectors',
         '80% faster Spark jobs  ·  99.9% reliability',
@@ -729,12 +738,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 // ═══════════════════════════════════════════════
-// 15. NATURE WATER-RIPPLE CURSOR (desktop only)
+// 15. PRISM COMET CURSOR (desktop only)
 // ═══════════════════════════════════════════════
-(function initNatureCursor() {
+(function initPrismCursor() {
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
-    // Glowing raindrop orb that tracks the cursor
+    // Keep the custom cursor small and close to the pointer.
     const orb = document.createElement('div');
     orb.className = 'cursor-orb';
     document.body.appendChild(orb);
@@ -752,7 +761,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('mouseleave', () => orb.classList.remove('active'));
     document.addEventListener('mouseenter', () => { if (visible) orb.classList.add('active'); });
 
-    // Click: spawn expanding water ripples at the click point
+    // Click: spawn a few soft rings at the click point.
     document.addEventListener('click', e => {
         [0, 100, 220].forEach(delay => {
             setTimeout(() => {
@@ -765,7 +774,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Hover state — orb brightens + expands
+    // Hover state — brighten and expand over interactive elements.
     const hoverSels = 'a, button, .btn, .pipe-node, .proj-card, .skill-logo, .contact-link, .cert-card, .tl-item, .nav-link';
     document.querySelectorAll(hoverSels).forEach(el => {
         el.addEventListener('mouseenter', () => { onHover = true;  orb.classList.add('on-hover'); });
@@ -774,8 +783,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Smooth follow with slight lag (spring feel)
     (function tick() {
-        lx += (mx - lx) * 0.14;
-        ly += (my - ly) * 0.14;
+        lx += (mx - lx) * 0.24;
+        ly += (my - ly) * 0.24;
         orb.style.transform = `translate(${lx}px, ${ly}px)`;
         requestAnimationFrame(tick);
     })();
@@ -978,7 +987,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ═══════════════════════════════════════════════
 (function initRain() {
     const canvas = document.getElementById('rain-canvas');
-    if (!canvas || document.documentElement.dataset.scene === 'regency') return;
+    if (!canvas || document.documentElement.dataset.scene === 'aurora') return;
     const ctx = canvas.getContext('2d');
 
     let W, H, drops = [];
@@ -1052,7 +1061,7 @@ document.addEventListener('DOMContentLoaded', () => {
 // ═══════════════════════════════════════════════
 (function initLightning() {
     const el = document.getElementById('j-lightning');
-    if (!el || document.documentElement.dataset.scene === 'regency') return;
+    if (!el || document.documentElement.dataset.scene === 'aurora') return;
 
     function flash() {
         // Random bolt position (left 20%-70% of screen, top 0%-30%)
@@ -1160,5 +1169,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     window.addEventListener('scroll', update, { passive: true });
     update();
+})();
+
+
+// ═══════════════════════════════════════════════
+// FLOATING PETAL GRAPHICS
+// ═══════════════════════════════════════════════
+(function initPetalField() {
+    const field = document.querySelector('.petal-field');
+    if (!field || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const count = window.matchMedia('(max-width: 700px)').matches ? 9 : 16;
+    for (let i = 0; i < count; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'floating-petal';
+        petal.style.setProperty('--petal-x', `${(i * 47 + 11) % 100}%`);
+        petal.style.setProperty('--petal-size', `${7 + (i % 3) * 3}px`);
+        petal.style.setProperty('--petal-duration', `${18 + (i % 6) * 3}s`);
+        petal.style.setProperty('--petal-delay', `${-((i * 3.1) % 21)}s`);
+        field.appendChild(petal);
+    }
 })();
 

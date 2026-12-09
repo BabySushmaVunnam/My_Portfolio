@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark" data-scene="regency">
+<html lang="en" data-theme="dark" data-scene="aurora">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sushma Vunnam | Senior Data Engineer</title>
-    <meta name="description" content="Sushma Vunnam — Senior Data Engineer at Walmart Global Tech. 4+ years, 100M+ records/day. Spark, Kafka, Airflow, GCP, AWS.">
+    <meta name="description" content="Sushma Vunnam — Senior Data Engineer at Walmart Global Tech. 4+ years, 2,500+ production pipelines. Spark, Kafka, Airflow, GCP, AWS.">
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="visual_styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -49,6 +49,7 @@
 
         <!-- Readability overlay -->
         <div class="j-overlay"></div>
+        <div class="petal-field" aria-hidden="true"></div>
 
         <!-- Legacy storm layer, disabled for this theme -->
         <div class="j-lightning" id="j-lightning"></div>
@@ -90,7 +91,7 @@
                     <span class="line-2">Vunnam.</span>
                 </h1>
                 <p class="hero-tagline hero-anim" style="--delay:0.26s">
-                    Building data platforms that move <strong>100M+ records daily</strong> — Spark, Kafka, Airflow, and BigQuery at enterprise scale.
+                    Building resilient data platforms with Spark, Kafka, Airflow, and BigQuery at enterprise scale.
                 </p>
                 <div class="hero-typed hero-anim" style="--delay:0.35s">
                     <span class="hero-typed-prefix">▶</span>
@@ -102,6 +103,52 @@
                     <a href="https://www.linkedin.com/in/sushmav19" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
                     <a href="#story" class="btn btn-ghost">Read my story ↓</a>
                 </div>
+            </div>
+            <div class="hero-constellation" role="group" aria-label="Featured data engineering work">
+                <div class="constellation-ring constellation-ring-outer" aria-hidden="true"></div>
+                <div class="constellation-ring constellation-ring-inner" aria-hidden="true"></div>
+                <div class="constellation-core" aria-hidden="true">
+                    <span class="core-orbit-dot"></span>
+                    <span class="core-label">DATA<br>AT SCALE</span>
+                    <span class="core-metric">2,500<span>+</span></span>
+                    <span class="core-caption">production pipelines</span>
+                </div>
+                <a class="orbit-card" href="#projects" style="--orbit-delay:0s">
+                    <span class="orbit-card-icon">⚡</span>
+                    <span class="orbit-card-copy">
+                        <span class="orbit-card-label">BIG DATA</span>
+                        <span class="orbit-card-title">PySpark pipeline</span>
+                        <span class="orbit-card-meta">50M+ records · +45%</span>
+                    </span>
+                    <span class="orbit-card-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="orbit-card" href="#projects" style="--orbit-delay:-13.5s">
+                    <span class="orbit-card-icon">⌁</span>
+                    <span class="orbit-card-copy">
+                        <span class="orbit-card-label">STREAMING · RAG</span>
+                        <span class="orbit-card-title">Kafka → Milvus</span>
+                        <span class="orbit-card-meta">Low-latency retrieval</span>
+                    </span>
+                    <span class="orbit-card-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="orbit-card" href="#projects" style="--orbit-delay:-27s">
+                    <span class="orbit-card-icon">◈</span>
+                    <span class="orbit-card-copy">
+                        <span class="orbit-card-label">CLOUD · AIRFLOW</span>
+                        <span class="orbit-card-title">Cloud lakehouse</span>
+                        <span class="orbit-card-meta">70% faster reporting</span>
+                    </span>
+                    <span class="orbit-card-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a class="orbit-card" href="#experience" style="--orbit-delay:-40.5s">
+                    <span class="orbit-card-icon">✳</span>
+                    <span class="orbit-card-copy">
+                        <span class="orbit-card-label">WALMART GLOBAL TECH</span>
+                        <span class="orbit-card-title">Data at scale</span>
+                        <span class="orbit-card-meta">Enterprise platforms</span>
+                    </span>
+                    <span class="orbit-card-arrow" aria-hidden="true">↗</span>
+                </a>
             </div>
             <div class="hero-scroll" aria-hidden="true">scroll</div>
         </section>
@@ -212,8 +259,8 @@
                 </div>
                 <div class="impact-grid">
                     <div class="impact-stat reveal reveal-d1">
-                        <span class="impact-num" data-target="100" data-suffix="M+">0</span>
-                        <span class="impact-unit">Records per day</span>
+                        <span class="impact-num" data-target="2500" data-suffix="+">0</span>
+                        <span class="impact-unit">Production pipelines</span>
                     </div>
                     <div class="impact-stat reveal reveal-d2">
                         <span class="impact-num" data-target="4" data-suffix="+">0</span>
@@ -224,8 +271,8 @@
                         <span class="impact-unit">Faster Spark jobs</span>
                     </div>
                     <div class="impact-stat reveal reveal-d4">
-                        <span class="impact-num" data-target="600" data-suffix="M+">0</span>
-                        <span class="impact-unit">Records per ETL run</span>
+                        <span class="impact-num" data-target="10" data-suffix="+">0</span>
+                        <span class="impact-unit">Source connectors</span>
                     </div>
                 </div>
             </div>
@@ -359,10 +406,10 @@
                         <div class="tl-body">
                             <h3 class="tl-role">Senior Data Engineer</h3>
                             <ul class="tl-points">
-                                <li>Scaled Walmart's metadata-driven data platform to <strong>100M+ records/day</strong> across <strong>10+ connector types</strong> (Kafka, Cassandra, GCS, REST APIs, Azure SQL, Hive) by developing its Scala/Spark core engine and owning the pipeline architecture</li>
+                                <li>Scaled Walmart's metadata-driven data platform across <strong>2,500+ production pipelines</strong> and <strong>10+ connector types</strong> (Kafka, Cassandra, GCS, REST APIs, Azure SQL, Hive) by developing its Scala/Spark core engine and owning the pipeline architecture</li>
                                 <li>Cut new-source onboarding time by <strong>60%</strong> with pluggable source-to-GCP connectors, configurable load types, and execution plans — teams onboard through configuration instead of code</li>
                                 <li>Stabilized REST API ingestion across millions of API calls with distributed rate limiting and retry management</li>
-                                <li>Delivered a 7-pipeline ETL framework processing <strong>600M+ records per run</strong> with advanced SQL and PySpark, orchestrated with Airflow</li>
+                                <li>Delivered a 7-pipeline ETL framework with advanced SQL and PySpark, orchestrated with Airflow</li>
                                 <li>Built micro-batch and near-real-time Kafka pipelines handling <strong>50M+ events/day</strong> for merchandising and operations teams</li>
                                 <li>Delivered live ad event data to model training with zero lost or duplicate events via Kafka-to-GCS Spark Structured Streaming (manual offset commits, SSL/TLS, duplicate-launch guards)</li>
                                 <li>Unified pipeline operations for <strong>7+ business units</strong> (Walmart US, Canada, Mexico, Bodega, Sam's Club, Walmart+) on one shared codebase with tenant-based Airflow routing and dev/stage/prod configs</li>
